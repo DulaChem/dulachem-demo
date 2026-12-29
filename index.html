@@ -1415,9 +1415,10 @@
       for (let i = 0; i < it.qty; i++) {
         if (cur.length >= STICKERS_PER_PAGE) { pages.push(cur); cur = []; }
         const serialStr = autoSerial ? `${prefix}${String(start + sn++).padStart(digits, "0")}` : "";
-        const payload = ["SERATODEMO", (it.product || "ITEM").replace(/\s+/g, "").slice(0, 10), it.pkg.slice(0, 3).toUpperCase(), it.batch || "", serialStr].filter(Boolean).join("-");
+        const baseCode = (it.gs1 || "").trim() || generateAutoItemNumber(it.product, it.pkg, it.amount, it.unit, []);
+        const payload = serialStr ? `${baseCode}-${serialStr}` : baseCode;
         const meta = [it.price, it.batch && `B:${it.batch}`, it.mfg && `MFG:${it.mfg}`, it.exp && `EXP:${it.exp}`].filter(Boolean).join(" | ");
-        const human = [DEMO_LOCKED_ORIGIN, it.gs1 && `GS1:${it.gs1}`, serialStr && `SN:${serialStr}`].filter(Boolean).join("  |  ");
+        const human = [DEMO_LOCKED_ORIGIN, `GS1:${baseCode}`, serialStr && `SN:${serialStr}`].filter(Boolean).join("  |  ");
         cur.push({ company: DEMO_LOCKED_COMPANY, productLine: [it.product || "ITEM", it.pkg, it.weight].filter(Boolean).join(" • "), metaLine: meta, barcodeValue: payload, humanText: human, barcodeDataUrl: getBarcodeDataUrl(payload, "CODE128") });
       }
     });
@@ -1477,3 +1478,7 @@
 </script>
 </body>
 </html>
+inde ... html
+General Info
+TypeHTML
+Displaying index.barcode.demo-v2.html.
