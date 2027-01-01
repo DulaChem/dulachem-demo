@@ -18,6 +18,9 @@
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <style>
+    #demoInquiryModal { display: flex; }
+    #demoInquiryModal.hidden { display: none !important; }
+
     :root {
       --bg-page: #f3f5f8;
       --bg-surface: #ffffff;
@@ -871,13 +874,16 @@
 <header>
   <div class="brand-title">
     <div class="brand-text">
-      <h1 style="display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap;"><span style="background:linear-gradient(90deg, #ffffff 0%, #6ee7b7 55%, #fde68a 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; white-space:nowrap;">DulaChem Barcode System</span><span class="brand-pill">SMART SETS</span></h1>
+      <h1 style="display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap;"><span style="background:linear-gradient(90deg, #ffffff 0%, #6ee7b7 55%, #fde68a 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; white-space:nowrap;">DulaChem Barcode System</span><span class="brand-pill">SMART SETS</span><span class="brand-pill" style="background:rgba(245,158,11,0.28); border-color:#fbbf24; color:#fef08a; -webkit-text-fill-color:#fef08a;">DEMO</span></h1>
       <span class="header-sub-lines"><span class="sub-si">භාණ්ඩ නාමාවලිය සහ ලේබල් සැකසුම</span><span class="sub-en">Product Catalog &amp; Barcode Sticker</span></span>
     </div>
   </div>
   <div class="header-brand-wrap">
     <div id="headerBrandBadge" class="header-brand-badge">Serato Lanka</div>
     <div id="headerCompanyCode" class="header-company-code">1901</div>
+    <button type="button" onclick="openDemoInquiryModal()" style="margin-top:6px; background:linear-gradient(135deg,#16a34a 0%,#15803d 100%); color:#fff; border:1px solid #86efac; border-radius:999px; padding:5px 14px; font-size:0.74rem; font-weight:700; cursor:pointer; box-shadow:0 3px 10px rgba(22,163,74,0.38); white-space:nowrap;">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.85 9.85 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 7c0 5.45-4.44 9.89-9.89 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg> More Details or Purchase
+    </button>
   </div>
 </header>
 
@@ -2931,10 +2937,82 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
     doc.save(`${safeCompany}_Product_Price_Sheet.pdf`);
   }
 
+
+  function openDemoInquiryModal() {
+    const m = document.getElementById("demoInquiryModal");
+    if (m) m.classList.remove("hidden");
+  }
+
+  function closeDemoInquiryModal() {
+    const m = document.getElementById("demoInquiryModal");
+    if (m) m.classList.add("hidden");
+  }
+
+  function sendDemoInquiryWhatsApp() {
+    const selected = [];
+    if (document.getElementById("optPurchase")?.checked) {
+      selected.push("✅ Purchase the full DulaChem Barcode System");
+    }
+    if (document.getElementById("optMoreDetails")?.checked) {
+      selected.push("✅ More Details & Pricing");
+    }
+    if (document.getElementById("optDemoIntro")?.checked) {
+      selected.push("✅ Live Demo / Screen-Share Introduction");
+    }
+    if (!selected.length) {
+      alert("Please select at least one option.");
+      return;
+    }
+    const brand = (typeof lockedCompanyState !== "undefined" && lockedCompanyState) ? lockedCompanyState : "Serato Lanka";
+    const msg =
+      `Hello DulaChem,\n\n` +
+      `I am interested in the *DulaChem Barcode System* (${brand} DEMO).\n` +
+      `Please help me with:\n\n` +
+      selected.join("\n") +
+      `\n\nThank you!`;
+    const waUrl = `https://wa.me/94704040776?text=${encodeURIComponent(msg)}`;
+    closeDemoInquiryModal();
+    try {
+      window.location.href = waUrl;
+    } catch (e) {
+      window.open(waUrl, "_blank", "noopener");
+    }
+  }
+
 </script>
+
+<div id="demoInquiryModal" class="hidden" style="position:fixed; inset:0; background:rgba(7,17,32,0.72); z-index:200; display:flex; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeDemoInquiryModal()">
+  <div style="background:#ffffff; border-radius:18px; max-width:440px; width:100%; padding:20px; box-shadow:0 24px 48px rgba(0,0,0,0.3); border:1px solid #e2e8f0;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1rem; color:#0b192c;">💬 More Details or Purchase</div>
+      <button type="button" onclick="closeDemoInquiryModal()" style="background:#f1f5f9; border:none; border-radius:50%; width:28px; height:28px; font-weight:700; cursor:pointer; color:#334155;">✕</button>
+    </div>
+    <p style="font-size:0.8rem; color:#475569; margin:0 0 12px;">
+      ඔබට අවශ්‍ය options <strong>1ක්, 2ක් හෝ 3ම</strong> තෝරා <strong>WhatsApp (070 404 0776)</strong> වෙත පණිවිඩය යවන්න:
+    </p>
+    <div style="display:flex; flex-direction:column; gap:9px; margin-bottom:16px;">
+      <label style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:12px; cursor:pointer; background:#f8fafc;">
+        <input type="checkbox" id="optPurchase" value="Purchase the full DulaChem Barcode System" checked style="width:18px; height:18px; margin-top:2px; accent-color:#16a34a;" />
+        <span style="font-size:0.84rem; color:#0f172a; font-weight:600;">1. Purchase the full system<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">සම්පූර්ණ DulaChem Barcode System එක මිලදී ගැනීමට</span></span>
+      </label>
+      <label style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:12px; cursor:pointer; background:#f8fafc;">
+        <input type="checkbox" id="optMoreDetails" value="More Details & pricing information" style="width:18px; height:18px; margin-top:2px; accent-color:#16a34a;" />
+        <span style="font-size:0.84rem; color:#0f172a; font-weight:600;">2. More Details<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">වැඩි විස්තර සහ මිල ගණන් දැනගැනීමට</span></span>
+      </label>
+      <label style="display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:12px; cursor:pointer; background:#f8fafc;">
+        <input type="checkbox" id="optDemoIntro" value="Live Demo / Introduction session (screen-share walkthrough)" style="width:18px; height:18px; margin-top:2px; accent-color:#16a34a;" />
+        <span style="font-size:0.84rem; color:#0f172a; font-weight:600;">3. Live Demo / Screen-Share Introduction<br><span style="font-weight:400; font-size:0.75rem; color:#475569;">Screen share කර භාවිත කරන ආකාරය කියාදෙන කෙටි හඳුන්වාදීමක්</span></span>
+      </label>
+    </div>
+    <button type="button" onclick="sendDemoInquiryWhatsApp()" style="width:100%; background:linear-gradient(135deg,#16a34a 0%,#15803d 100%); color:#fff; border:none; border-radius:12px; padding:12px; font-size:0.9rem; font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(22,163,74,0.35);">
+      💬 Send to WhatsApp (070 404 0776)
+    </button>
+  </div>
+</div>
+
 </body>
 </html>
 inde ... html
 General Info
 TypeHTML
-Displaying index.serato_lanka.html.
+Displaying index.serato_lanka-v3.html.
