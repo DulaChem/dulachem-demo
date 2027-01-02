@@ -2562,14 +2562,8 @@ Support: ${OWNER_WHATSAPP_DISPLAY}`;
           barcodeValue = effectiveGs1Raw;
           barcodeFormat = "CODE128";
         } else {
-          const parts = [
-            company.replace(/\s+/g, "").slice(0, 8),
-            (item.product || "ITEM").replace(/\s+/g, "").slice(0, 10),
-            item.pkg.slice(0, 3).toUpperCase(),
-            item.batch || ""
-          ].filter(Boolean);
-          barcodeValue = parts.join("-") || "VIJALI-001";
-          barcodeFormat = "CODE128";
+          barcodeValue = generateAutoItemNumber(item.product, item.pkg, resolvedAmount, resolvedUnit, catalogItems);
+          barcodeFormat = "EAN13";
         }
 
         const productTitleParts = [item.product || "ITEM", item.pkg, resolvedWeight].filter(Boolean);
